@@ -1,0 +1,19 @@
+{
+  "name": "why-do-qr-codes-work-when-half-destroyed",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An explorable about why QR codes survive damage: error correction, finder patterns, Reed-Solomon, and the tradeoff between toughness and density.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}

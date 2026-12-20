@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <title>Why do QR codes work when half destroyed?</title>
+    <meta
+      name="description"
+      content="Destroy a QR code with your own hands and watch it keep working. An interactive look at finder patterns, Reed-Solomon error correction, and the tradeoff between toughness and density."
+    />
+    <link rel="icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4f7.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-text">
+        <h1>Why do QR codes work when half destroyed?</h1>
+        <p class="muted small">by <a href="https://www.vihar.cc">Vihar Modugula</a></p>
+        <p class="lede">
+          This QR code encodes a secret message. It still works. Drag to scribble
+          over it and see how much you can destroy before it dies.
+        </p>
+        <p class="live-line">
+          Damage so far: <strong id="hero-damage">0%</strong>.
+          <span id="hero-damage-note">Go on, scribble on it.</span>
+        </p>
+      </div>
+      <div class="hero-toy" id="hero"></div>
+    </header>
+
+    <main>
+      <!-- 1 -->
+      <section class="level" id="guess" aria-labelledby="h-guess">
+        <h2 id="h-guess"><span class="num">1.</span> Guess first</h2>
+        <p>
+          Before you go wild.. guess. What percentage of the code
+          can you destroy and still have it scan? Pick the closest answer.
+        </p>
+        <div class="toy" id="toy-guess"></div>
+        <p>
+          Most people guess low. QR codes have four error correction levels, named
+          L, M, Q and H. Level L recovers about 7% damage. Level H recovers
+          about 30%. The code above uses level H, so you can scribble over
+          roughly a third of it before it breaks.
+        </p>
+        <p>
+          A third of it gone and it still scans. Here's why.
+        </p>
+      </section>
+
+      <!-- 2 -->
+      <section class="level" id="eyes" aria-labelledby="h-eyes">
+        <h2 id="h-eyes"><span class="num">2.</span> The three eyes</h2>
+        <p>
+          Every QR code has three big squares in the corners. Scanners look for
+          these first to figure out where the code is and how it's rotated.
+          They're called finder patterns, and they matter more than the data.
+        </p>
+        <p>
+          The toy below highlights the finder patterns, the timing
+          strips between them, and the data area. Toggle each region off and
+          see which damage is fatal.
+        </p>
+        <div class="toy" id="toy-eyes"></div>
+        <p>
+          Covering one finder pattern usually kills the code instantly. Covering
+          the same amount of data area? The code survives. Position matters
+          more than amount. The scanner can rebuild missing data, but it
+          can't find a code it can't locate.
+        </p>
+      </section>
+
+      <!-- 3 -->
+      <section class="level" id="spare" aria-labelledby="h-spare">
+        <h2 id="h-spare"><span class="num">3.</span> Spare maths</h2>
+        <p>
+          Once the scanner locates the code, it reads a grid of black and white
+          modules. Some of those modules are your data. The rest are error
+          correction, extra bytes computed from your data using Reed-Solomon
+          codes.
+        </p>
+        <p>
+          The idea is simpler than it sounds. Imagine a row of numbers with a
+          checksum at the end. If one number goes missing, the checksum tells
+          you what it was. Reed-Solomon is the same idea, just with more check
+          values, so it can rebuild more missing pieces.
+        </p>
+        <div class="toy" id="toy-spare"></div>
+        <p>
+          In a real QR code, the data blocks and error correction blocks are
+          interleaved. That means a single scratch spreads its damage across
+          many blocks instead of wiping one out. A coffee stain hits a little
+          of everything, and each block can handle a little damage. That's
+          the trick.
+        </p>
+      </section>
+
+      <!-- 4 -->
+      <section class="level" id="tradeoff" aria-labelledby="h-tradeoff">
+        <h2 id="h-tradeoff"><span class="num">4.</span> The tradeoff</h2>
+        <p>
+          More error correction means more spare bytes, which means less room
+          for your actual message. The same text at level H needs a bigger,
+          denser code than at level L. Nothing is free.
+        </p>
+        <div class="toy toy-wide" id="toy-tradeoff"></div>
+        <p>
+          M is the default. 15% damage, code doesn't get much bigger. Fine for most things. Level H is for codes printed on packaging that might get
+          scratched, or for codes with a logo stamped in the center.
+        </p>
+      </section>
+
+      <!-- 5 -->
+      <section class="level" id="sandbox" aria-labelledby="h-sandbox">
+        <h2 id="h-sandbox"><span class="num">5.</span> Your turn</h2>
+        <p>
+          Type your own message, pick an error correction level, and damage it
+          however you like. Scan it with your phone's camera to prove it
+          still works.
+        </p>
+        <div class="toy" id="toy-sandbox"></div>
+        <p class="muted small">
+          Smallest scribble that kills it wins. Or make
+          one that survives a coffee ring drawn right through the middle.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        All in your browser, nothing gets sent anywhere.
+      </p>
+      <p>
+        <a href="https://vihar.cc">made by Vihar Modugula</a>. Made for
+        <a href="https://explorables.hackclub.com/">Hack Club Explorables</a>.
+      </p>
+      <h2 class="sources-h">Sources</h2>
+      <ul class="sources">
+        <li>
+          <a href="https://www.iso.org/standard/62021.html">ISO/IEC 18004:2015</a>:
+          the QR code standard, covering symbol structure, encoding and error correction.
+        </li>
+        <li>
+          <a href="https://www.qrcode.com/en/history/">DENSO Wave</a>:
+          the history of QR codes, from their inventor.
+        </li>
+        <li>
+          <a href="https://en.wikiversity.org/wiki/Reed%E2%80%93Solomon_codes_for_coders">Wikiversity</a>:
+          a practical Reed-Solomon primer with worked examples.
+        </li>
+        <li>
+          QR generation by <a href="https://github.com/soldair/node-qrcode">node-qrcode</a>.
+          Decoding by <a href="https://github.com/cozmo/jsQR">jsQR</a>.
+        </li>
+      </ul>
+    </footer>
+  </body>
+</html>
